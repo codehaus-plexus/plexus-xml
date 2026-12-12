@@ -170,7 +170,7 @@ class XmlWriterUtilTest {
     void writeCommentXMLWriterString() throws Exception {
         XmlWriterUtil.writeComment(xmlWriter, "hello");
         writer.close();
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
         assertEquals(output.toString(), sb.toString());
@@ -181,7 +181,7 @@ class XmlWriterUtilTest {
         XmlWriterUtil.writeComment(
                 xmlWriter, "hellooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo");
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append("<!-- hellooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo -->")
                 .append(XmlWriterUtil.LS);
         assertEquals(output.toString(), sb.toString());
@@ -191,7 +191,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello\nworld");
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
         sb.append("<!-- world                                                                  -->")
@@ -213,7 +213,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello", 2);
         writer.close();
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append(indent);
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
@@ -229,7 +229,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello\nworld", 2);
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append(indent);
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
@@ -254,7 +254,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello", 2, 4);
         writer.close();
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append(repeat);
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
@@ -266,7 +266,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello\nworld", 2, 4);
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append(repeat);
         sb.append("<!-- hello                                                                  -->")
                 .append(XmlWriterUtil.LS);
@@ -291,7 +291,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello", 2, 4, 50);
         writer.close();
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append(indent);
         sb.append("<!-- hello                                    -->").append(XmlWriterUtil.LS);
         assertEquals(output.toString(), sb.toString());
@@ -301,7 +301,7 @@ class XmlWriterUtilTest {
 
         XmlWriterUtil.writeComment(xmlWriter, "hello", 2, 4, 10);
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append(indent);
         sb.append("<!-- hello -->").append(XmlWriterUtil.LS);
         assertEquals(output.toString(), sb.toString());
@@ -318,7 +318,7 @@ class XmlWriterUtilTest {
     void writeCommentTextXMLWriterStringInt() throws Exception {
         XmlWriterUtil.writeCommentText(xmlWriter, "hello", 0);
         writer.close();
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append(XmlWriterUtil.LS);
         sb.append("<!-- ====================================================================== -->")
                 .append(XmlWriterUtil.LS);
@@ -341,7 +341,7 @@ class XmlWriterUtilTest {
                         + "loooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnong line",
                 2);
         writer.close();
-        sb = new StringBuffer();
+        sb = new StringBuilder();
         sb.append(XmlWriterUtil.LS);
         sb.append(indent)
                 .append("<!-- ====================================================================== -->")
