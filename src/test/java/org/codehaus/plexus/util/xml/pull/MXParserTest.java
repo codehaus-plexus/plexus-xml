@@ -393,7 +393,7 @@ class MXParserTest {
      */
     @Test
     void processingInstructionsContainingXml() throws Exception {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<project>\n");
@@ -421,7 +421,7 @@ class MXParserTest {
      */
     @Test
     void malformedProcessingInstructionsContainingXmlNoClosingQuestionMark() throws Exception {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
         sb.append("<project />\n");
         sb.append("<?pi\n");
@@ -448,7 +448,7 @@ class MXParserTest {
 
     @Test
     void subsequentProcessingInstructionShort() throws Exception {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<project>");
@@ -473,7 +473,7 @@ class MXParserTest {
      */
     @Test
     void subsequentProcessingInstructionMoreThan8k() throws Exception {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<project>");
@@ -517,7 +517,7 @@ class MXParserTest {
      */
     @Test
     void largeTextNoOverflow() throws Exception {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<largetextblock>");
         // Anything above 33,554,431 would fail without a fix for
@@ -1394,7 +1394,7 @@ class MXParserTest {
         assertDoesNotThrow(
                 () -> {
                     MXParser parser = new MXParser();
-                    parser.setInput(new StringReader(new String(input.getBytes(), "ISO-8859-1")));
+                    parser.setInput(new StringReader(new String(input.getBytes(), StandardCharsets.ISO_8859_1)));
                     parser.defineEntityReplacementText("foo", "&#x159;");
                     parser.defineEntityReplacementText("tritPos", "&#x1d7ed;");
 
