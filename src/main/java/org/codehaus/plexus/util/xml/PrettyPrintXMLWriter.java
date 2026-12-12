@@ -240,7 +240,7 @@ public class PrettyPrintXMLWriter implements XMLWriter {
         }
 
         Matcher m = lowers.matcher(text);
-        StringBuffer b = new StringBuffer();
+        StringBuilder b = new StringBuilder();
         while (m.find()) {
             m = m.appendReplacement(b, "&#" + Integer.toString(m.group(1).charAt(0)) + ";");
         }
@@ -253,7 +253,7 @@ public class PrettyPrintXMLWriter implements XMLWriter {
         text = escapeXml(text);
 
         Matcher matcher = illegalC0Characters.matcher(text);
-        StringBuffer b = new StringBuffer();
+        StringBuilder b = new StringBuilder();
         while (matcher.find()) {
             matcher = matcher.appendReplacement(b, "");
         }
