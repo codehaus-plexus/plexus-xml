@@ -11,6 +11,7 @@ package org.codehaus.plexus.util.xml.pull;
 
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UnsupportedEncodingException;
@@ -598,7 +599,7 @@ public class MXParser implements XmlPullParser {
     }
 
     @Override
-    public void setInput(java.io.InputStream inputStream, String inputEncoding) throws XmlPullParserException {
+    public void setInput(InputStream inputStream, String inputEncoding) throws XmlPullParserException {
         if (inputStream == null) {
             throw new IllegalArgumentException("input stream can not be null");
         }
