@@ -141,6 +141,23 @@ class PrettyPrintXMLWriterTest {
         assertEquals("<div class=\"sect&#10;ion\"/>", w.toString());
     }
 
+    @Test
+    void removesIllegalControlCharacters() {
+        writer.startElement(Tag.DIV.toString());
+        writer.addAttribute("class", "a\u0000b\u001Fc");
+        writer.writeText("d\u0001e\tf\u000Bg & h");
+        writer.endElement(); // Tag.DIV
+
+        assertEquals("<div class=\"abc\">de\tfg &amp; h</div>", w.toString());
+
+        // the highest control character on its own
+        initWriter();
+        writer.startElement(Tag.DIV.toString());
+        writer.writeText("a\u001Fb");
+        writer.endElement(); // Tag.DIV
+        assertEquals("<div>ab</div>", w.toString());
+    }
+
     /**
      * <p>testendElementAlreadyClosed.</p>
      */
