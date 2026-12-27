@@ -8,6 +8,9 @@ the POM sets both through `mavenXmlVersion`, and `javaVersion` 17.
 
 ## Build and test
 
+For parsing changes, include a minimal XML input and assert the resulting value or error. Identify
+the library version used by the reproducer.
+
 - CI calls the shared `codehaus-plexus/.github` `maven.yml@master` workflow, which runs
   `mvn verify javadoc:javadoc` on Linux, Windows and macOS. This repository's workflow excludes JDK 8
   from the matrix because the code needs Java 17; change that exclusion together with the Java
@@ -23,8 +26,7 @@ the POM sets both through `mavenXmlVersion`, and `javaVersion` 17.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - Behaviour of a public class in `org.codehaus.plexus.util.xml` or `...xml.pull`: its Javadoc, which
   is the reference.
@@ -32,5 +34,5 @@ pull request. A refactor with no visible effect needs none.
   and "Requirements" sections of `README.md`, and `src/site/markdown/index.md`.
 - `src/site/markdown/index.md` is the only site page, listed as Introduction in `src/site/site.xml`
   together with the Javadoc; add a menu item there when adding a page.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
