@@ -117,8 +117,6 @@ public class MXParser implements XmlPullParser {
     // private String elValue[];
     private int elNamespaceCount[];
 
-    private String fileEncoding = null;
-
     /**
      * Make sure that we have enough space to keep element stack if passed size. It will always create one additional
      * slot then current depth
